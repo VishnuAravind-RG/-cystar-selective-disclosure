@@ -8,6 +8,21 @@
 
 ---
 
+## Preview field choices offline
+
+From the repository root with Node.js 24, run
+`node --test frontend/preview-fields.test.mjs`. No packages, credentials or
+services are needed. The synthetic example prints
+`Included: course, term | Omitted: level`. It tests the same field selection
+helper used by the [share page](frontend/src/app/%28protected%29/share/%5Bid%5D/page.tsx).
+
+In a local test account, open Share for a synthetic credential, clear the
+selection, then use Tab and Space to include course and term. Check the
+preview before generating a link. An empty selection disables generation.
+Changing the selection or lifetime hides the previous result without
+revoking it. The preview describes the requested fields only. It does
+not test issuance, delivery or verification.
+
 ## Live Demo
 
 | Component | URL |
